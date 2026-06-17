@@ -1,0 +1,28 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      # Default to the local Ollama service in this compose network
+      LLM_PROVIDER: ollama
+      EMBEDDING_PROVIDER: sentence_transformers
+      OLLAMA_BASE_URL: http://ollama:11434
+      CHROMA_DIR: /data/chroma
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      - ./data:/data
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+
+volumes:
+  ollama_models:
