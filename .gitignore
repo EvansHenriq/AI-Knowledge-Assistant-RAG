@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Environment
+.env
+
+# Runtime data (vectors + uploaded source files)
+data/chroma/
+data/uploads/
+
+# Local model cache
+.cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
